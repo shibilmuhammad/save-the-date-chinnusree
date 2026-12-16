@@ -305,7 +305,7 @@
       const img = document.createElement("img");
       img.className = "engagement-img";
       img.src = encodeURI(photo.src);
-      img.alt = photo.alt || `${config.couple.displayNames} engagement photo ${idx + 1}`;
+      img.alt = photo.alt || `${config.couple.displayNames} portrait ${idx + 1}`;
       img.loading = "lazy";
       img.decoding = "async";
 

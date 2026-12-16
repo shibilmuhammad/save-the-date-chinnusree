@@ -58,22 +58,22 @@ window.INVITATION_CONFIG = {
     completedText: "Today is the day! ♥️",
   },
 
-  // Engagement Moments Section (real-life engagement portraits)
+  // Couple Portraits Section
   engagement: {
-    eyebrow: "The Beginning of Forever",
-    heading: "Just Engaged",
+    eyebrow: "Together Forever",
+    heading: "Our Moments",
     photos: [
       {
         src: "assets/imgs/engagement-01.webp",
-        alt: "Chinnusree and Ashwanth smiling together at their engagement ceremony",
+        alt: "Chinnusree and Ashwanth smiling together beside a floral backdrop",
       },
       {
         src: "assets/imgs/engagement-02.webp",
-        alt: "Chinnusree and Ashwanth seated portrait from their engagement",
+        alt: "Chinnusree and Ashwanth seated portrait",
       },
       {
         src: "assets/imgs/engagement-03.webp",
-        alt: "Chinnusree and Ashwanth standing beside an arched window at their engagement",
+        alt: "Chinnusree and Ashwanth standing beside an arched window",
       },
     ],
   },
