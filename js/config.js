@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * SARVESHWAR & LAKSHMI — WEDDING INVITATION CONFIGURATION
+ * CHINNUSREE & ASHWANTH — WEDDING INVITATION CONFIGURATION
  * ============================================================================
  * Edit any names, dates, times, story paragraphs, venue details, Google Maps
  * links, or media paths below. No build step required — save and refresh.
@@ -10,10 +10,12 @@
 window.INVITATION_CONFIG = {
   // Couple & Main Metadata
   couple: {
-    partnerOne: "Sarveshwar",
-    partnerTwo: "Lakshmi",
-    displayNames: "Sarveshwar & Lakshmi",
-    pageTitle: "Sarveshwar & Lakshmi — Wedding Invitation | 24 January 2027",
+    partnerOne: "Chinnusree",
+    partnerTwo: "Ashwanth",
+    brideFullName: "Chinnusree Valsalan",
+    groomFullName: "Ashwanth Ashokan",
+    displayNames: "Chinnusree & Ashwanth",
+    pageTitle: "Chinnusree & Ashwanth — Wedding Invitation | 8 April 2027",
   },
 
   // Opening Cinematic Video (720x1280 fast-start muted portrait video)
@@ -36,18 +38,44 @@ window.INVITATION_CONFIG = {
     preTitle: "Together with our families, we joyfully invite you to",
     subtitle: "celebrate our wedding",
     portraitSrc: "assets/media/hero-full.webp",
-    portraitAlt: "Sarveshwar and Lakshmi in traditional Kerala wedding attire in front of Guruvayur Temple",
-    dateText: "24 January 2027",
-    dayText: "Sunday",
+    portraitAlt: "Chinnusree and Ashwanth wedding invitation portrait",
+    dateText: "8 April 2027",
+    dayText: "Thursday",
     scrollLabel: "SCROLL DOWN",
   },
 
-  // Save the Date Card
+  // Save the Date Card & Countdown
   saveTheDate: {
     heading: "Save the Date",
-    dayNumber: "24",
-    monthYear: "January 2027",
-    weekday: "Sunday",
+    dayNumber: "8",
+    monthYear: "April 2027",
+    weekday: "Thursday",
+  },
+
+  countdown: {
+    targetIso: "2027-04-08T11:30:00+05:30",
+    label: "Counting down to forever",
+    completedText: "Today is the day! ♥️",
+  },
+
+  // Engagement Moments Section (real-life engagement portraits)
+  engagement: {
+    eyebrow: "The Beginning of Forever",
+    heading: "Just Engaged",
+    photos: [
+      {
+        src: "assets/imgs/engagement-01.webp",
+        alt: "Chinnusree and Ashwanth smiling together at their engagement ceremony",
+      },
+      {
+        src: "assets/imgs/engagement-02.webp",
+        alt: "Chinnusree and Ashwanth seated portrait from their engagement",
+      },
+      {
+        src: "assets/imgs/engagement-03.webp",
+        alt: "Chinnusree and Ashwanth standing beside an arched window at their engagement",
+      },
+    ],
   },
 
   // Our Story Section
@@ -61,51 +89,71 @@ window.INVITATION_CONFIG = {
     ],
   },
 
-  // Photo Gallery — Memory Lane (all 8 supplied couple photos)
+  // Meet the Families Section
+  families: {
+    eyebrow: "MEET",
+    heading: "the families",
+    sides: [
+      {
+        name: "Chinnusree",
+        groups: [
+          { role: "Father", names: "Valsalan CP" },
+          { role: "Mother", names: "Sajitha P" },
+          { role: "Brothers", names: ["Mani CP", "Sreejith CP"] },
+          { role: "Sisters-in-law", names: ["Sujeesha", "Harsha"] },
+        ],
+      },
+      {
+        name: "Ashwanth",
+        groups: [
+          { role: "Father", names: "K Ashokan" },
+          { role: "Mother", names: "V Chithra" },
+          { role: "Sister", names: "Anagha" },
+          { role: "Brother-in-law", names: "Mayur KT" },
+        ],
+      },
+    ],
+    compliments: {
+      label: "Best compliments from",
+      names: "Siyanthika, Shriya & Dhruv",
+    },
+  },
+
+  // Photo Gallery — Memory Lane (all 6 supplied couple photos)
   gallery: {
     heading: "The Memory Lane",
     subtitle: "A few favourite moments along our way",
-    autoPlayIntervalMs: 3800,
+    autoPlayIntervalMs: 3200,
     slides: [
       {
         src: "assets/imgs/memory-01.webp",
-        alt: "Sarveshwar and Lakshmi strolling hand in hand along a blooming garden path",
-        objectPosition: "center 20%",
+        alt: "Chinnusree and Ashwanth smiling together beside a golden patterned wall",
+        objectPosition: "center 22%",
       },
       {
         src: "assets/imgs/memory-02.webp",
-        alt: "Sarveshwar and Lakshmi walking together on a hillside lawn at sunset",
-        objectPosition: "center 45%",
+        alt: "Chinnusree and Ashwanth taking a selfie together during a flight",
+        objectPosition: "center 35%",
       },
       {
         src: "assets/imgs/memory-03.webp",
-        alt: "Sarveshwar and Lakshmi kayaking together on calm tropical waters at sunset",
-        objectPosition: "center 25%",
+        alt: "Chinnusree and Ashwanth posing together in front of a stone and lattice wall",
+        objectPosition: "center 62%",
       },
       {
         src: "assets/imgs/memory-04.webp",
-        alt: "Sarveshwar and Lakshmi smiling together during a ride",
-        objectPosition: "center 22%",
-      },
-      {
-        src: "assets/imgs/memory-05.webp",
-        alt: "Sarveshwar and Lakshmi smiling together on a train journey",
-        objectPosition: "center 22%",
-      },
-      {
-        src: "assets/imgs/memory-06.webp",
-        alt: "Sarveshwar and Lakshmi taking a sunset selfie overlooking misty hills",
-        objectPosition: "center 22%",
-      },
-      {
-        src: "assets/imgs/memory-07.webp",
-        alt: "Sarveshwar and Lakshmi smiling together by a sunlit lake framed by blossoms",
+        alt: "Chinnusree and Ashwanth smiling together in coordinated cream traditional attire",
         objectPosition: "center 20%",
       },
       {
-        src: "assets/imgs/memory-08.webp",
-        alt: "Sarveshwar and Lakshmi smiling together on a sunny garden walk",
-        objectPosition: "center 15%",
+        src: "assets/imgs/memory-05.webp",
+        alt: "Chinnusree and Ashwanth in bright raincoats fastening a helmet on a rainy ride",
+        objectPosition: "center 25%",
+      },
+      {
+        src: "assets/imgs/memory-06.webp",
+        alt: "Chinnusree and Ashwanth holding hands beneath a sunlit green floral arch",
+        objectPosition: "center 45%",
       },
     ],
   },
@@ -116,49 +164,35 @@ window.INVITATION_CONFIG = {
     heading: "Event Details",
     items: [
       {
-        id: "thalikettu",
-        theme: "sunrise",
-        icon: "temple",
-        title: "Thalikettu Ceremony",
-        date: "24 January 2027",
-        day: "Sunday",
-        time: "5:30 AM",
-        venue: "Guruvayur Temple",
-        addressLines: [],
-        actionLabel: "View Location",
-        mapUrl: "https://maps.google.com?q=Guruvayur%20Sree%20Krishna%20Temple,%20Temple,%20East%20Nada,%20Guruvayur,%20Keralam%20680101&ftid=0x3ba79461d5c8d24b:0x6f7a8d815f48709e&entry=gps&shh=CAE&lucs=,100826475,94231188,100838877,121816461&g_st=ic",
-      },
-      {
         id: "wedding",
         theme: "terracotta",
         icon: "garland",
-        title: "Marriage Rituals, Celebration and Lunch",
-        date: "24 January 2027",
-        day: "Sunday",
-        time: "11.30 Onwards",
-        subTime: "Muhurtham: 11.45 AM to 12.15 PM",
-        venue: "PPR Courtyard",
+        title: "Wedding Ceremony",
+        date: "8 April 2027",
+        day: "Thursday",
+        time: "11:30 AM – 12:30 PM",
+        venue: "Sneha Inn Business Class Hotel",
         addressLines: [
-          "PPR Courtyard Convention Centre,",
-          "Chavakkad – Kanjani Road,",
-          "Pavaratty, Thrissur,",
-          "Kerala – 680508.",
+          "NH Bakkalam, Dharmasala,",
+          "Kannur.",
         ],
         actionLabel: "Get Directions",
-        mapUrl: "https://maps.app.goo.gl/JtMKY7vDVpdtyL5m9?g_st=ic",
+        mapUrl: "https://maps.app.goo.gl/kf9XzpstyVAXYnFS9",
       },
       {
         id: "reception",
         theme: "olive",
         icon: "lantern",
-        title: "Reception",
-        date: "25 January 2027",
-        day: "Monday",
-        time: "5:30 PM onwards",
-        venue: "Shristi Celestial Banquets, Kovaipudur, Coimbatore.",
-        addressLines: [],
+        title: "Wedding Reception",
+        date: "8 April 2027",
+        day: "Thursday",
+        time: "6:00 PM – 10:00 PM",
+        venue: "Our Residence — Chaithram",
+        addressLines: [
+          "Punnol, Thalassery.",
+        ],
         actionLabel: "View Location",
-        mapUrl: "https://maps.app.goo.gl/L8XN2PPfxm4ZrQhD7?g_st=ic",
+        mapUrl: "",
       },
     ],
   },
@@ -174,17 +208,17 @@ window.INVITATION_CONFIG = {
     acceptLabel: "Joyfully accepts",
     declineLabel: "Regretfully declines",
     guestCountLabel: "NUMBER OF GUESTS",
-    noteLabel: "A NOTE FOR SARVESHWAR & LAKSHMI (OPTIONAL)",
+    noteLabel: "A NOTE FOR CHINNUSREE & ASHWANTH (OPTIONAL)",
     notePlaceholder: "Share your wishes",
     submitLabel: "SEND RSVP",
     endpoint: "/api/rsvp",
-    fallbackEmail: "laxmeshankar@gmail.com",
+    fallbackEmail: "",
   },
 
   // Closing Blessing Section
   closing: {
     message: "Your presence and blessings will make our day complete.",
     signOff: "With love,",
-    names: "Sarveshwar & Lakshmi",
+    names: "Chinnusree & Ashwanth",
   },
 };

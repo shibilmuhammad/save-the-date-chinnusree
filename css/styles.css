@@ -630,11 +630,10 @@ body.is-opened:not(.is-page-hidden) .botanical-particle {
   overflow: hidden;
   background: linear-gradient(
     180deg,
-    #EEF3EC 0%,
-    #DEEEF6 16%,
-    #C1E2F6 32%,
-    #A3D3F7 48%,
-    #C3D175 88%,
+    var(--ivory) 0%,
+    #F3EFE2 22%,
+    #25344E 46%,
+    #132038 78%,
     var(--ivory) 100%
   );
 }
@@ -685,9 +684,9 @@ body.is-opened .hero-scene-img {
   inset: 0 0 auto 0;
   height: 46%;
   background: radial-gradient(
-    ellipse 100% 82% at 50% 20%,
-    rgba(247, 244, 233, 0.62) 0%,
-    rgba(247, 244, 233, 0.2) 55%,
+    ellipse 110% 85% at 50% 18%,
+    rgba(247, 244, 233, 0.88) 0%,
+    rgba(247, 244, 233, 0.34) 55%,
     rgba(247, 244, 233, 0) 100%
   );
   pointer-events: none;
@@ -1008,6 +1007,112 @@ body.is-opened .hero-stagger {
   letter-spacing: 0.04em;
 }
 
+/* Wedding Countdown */
+.countdown-wrap {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.countdown-label {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 13px 6px 11px;
+  border-radius: 16px;
+  background: rgba(250, 248, 241, 0.9);
+  border: 1px solid var(--gold-line-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.countdown-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 6vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--terracotta);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit-label {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brown-muted);
+}
+
+.countdown-complete {
+  margin: 14px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--terracotta);
+}
+
+/* ==========================================================================
+   3B. ENGAGEMENT PORTRAITS SECTION
+   ========================================================================== */
+
+.engagement-section {
+  padding-top: 44px;
+  padding-bottom: 58px;
+}
+
+.engagement-frame {
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--cream);
+  border: 1px solid var(--gold-line-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.engagement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.engagement-card {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(198, 163, 106, 0.42);
+  background: #E7E0CC;
+  aspect-ratio: 2 / 3;
+}
+
+.engagement-card--featured {
+  grid-column: 1 / -1;
+  aspect-ratio: 9 / 16;
+}
+
+.engagement-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
 /* ==========================================================================
    4. OUR STORY SECTION
    ========================================================================== */
@@ -1051,6 +1156,115 @@ body.is-opened .hero-stagger {
   line-height: 1.78;
   color: var(--brown);
   letter-spacing: 0.005em;
+}
+
+/* ==========================================================================
+   4B. MEET THE FAMILIES SECTION
+   ========================================================================== */
+
+.families-section {
+  padding-top: 44px;
+  padding-bottom: 58px;
+}
+
+.families-card {
+  padding: 10px;
+  border-radius: 24px;
+  background: var(--cream);
+  border: 1px solid var(--gold-line-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.families-card-inner {
+  padding: 26px 14px 30px;
+  border-radius: 17px;
+  background: rgba(247, 244, 233, 0.78);
+  border: 1px solid rgba(198, 163, 106, 0.34);
+  text-align: center;
+}
+
+.families-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.families-grid::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--gold-line-strong) 12%,
+    var(--gold-line-strong) 88%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.family-column {
+  min-width: 0;
+  padding: 0 4px;
+}
+
+.family-partner-name {
+  margin: 0 0 18px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 7vw, 2.25rem);
+  line-height: 1.1;
+  color: var(--terracotta);
+}
+
+.family-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.family-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.family-role {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #9A783F;
+}
+
+.family-names {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--brown);
+  overflow-wrap: break-word;
+}
+
+.families-compliments {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(198, 163, 106, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.families-compliments[hidden] {
+  display: none;
 }
 
 /* ==========================================================================

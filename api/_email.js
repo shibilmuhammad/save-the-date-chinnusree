@@ -1,10 +1,9 @@
 /**
  * RSVP Email Notification Service (Resend + FormSubmit Fallback)
- * Sends RSVP responses directly to laxmeshankar@gmail.com
  */
 
-const NOTIFICATION_EMAIL = process.env.RSVP_NOTIFICATION_EMAIL || 'laxmeshankar@gmail.com';
-const DEFAULT_RESEND_FROM = 'Sarveshwar & Lakshmi <rsvp@mail.invitegram.in>';
+const NOTIFICATION_EMAIL = process.env.RSVP_NOTIFICATION_EMAIL || '';
+const DEFAULT_RESEND_FROM = 'Chinnusree & Ashwanth <rsvp@mail.invitegram.in>';
 
 function parseRecipients(raw) {
   return String(raw || '')
@@ -38,6 +37,13 @@ async function sendRsvpNotification(rsvp) {
     : `RSVP: ${rsvp.name} regretfully declines`;
 
   const recipients = parseRecipients(NOTIFICATION_EMAIL);
+  if (!recipients.length) {
+    return {
+      sent: false,
+      provider: null,
+      error: 'RSVP notification email is not configured yet.',
+    };
+  }
   let resendError = null;
 
   // Provider 1: Resend API (using your custom domain sender)
@@ -49,7 +55,7 @@ async function sendRsvpNotification(rsvp) {
         to: recipients,
         subject,
         text: [
-          'Sarveshwar & Lakshmi — Wedding RSVP',
+          'Chinnusree & Ashwanth — Wedding RSVP',
           `Full Name: ${rsvp.name}`,
           `Response: ${attendanceText}`,
           `Guests Count: ${guestCountText}`,
@@ -60,7 +66,7 @@ async function sendRsvpNotification(rsvp) {
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 560px; margin: 0 auto; background: #F7F4E9; padding: 26px; border-radius: 16px; border: 1px solid #C6A36A;">
             <div style="text-align: center; margin-bottom: 20px;">
               <p style="color: #687451; font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px; margin: 0 0 4px;">New Wedding RSVP</p>
-              <h2 style="color: #49372D; margin: 0; font-family: Georgia, serif; font-weight: 500;">Sarveshwar &amp; Lakshmi</h2>
+              <h2 style="color: #49372D; margin: 0; font-family: Georgia, serif; font-weight: 500;">Chinnusree &amp; Ashwanth</h2>
             </div>
             <div style="background: #FAF8F1; padding: 20px; border-radius: 12px; border: 1px solid rgba(198, 163, 106, 0.45); color: #49372D;">
               <p style="margin: 0 0 10px;"><strong>Full Name:</strong> ${escapeHtml(rsvp.name)}</p>
@@ -71,7 +77,7 @@ async function sendRsvpNotification(rsvp) {
               </p>
               <p style="margin: 0 0 10px;"><strong>Guests Count:</strong> ${escapeHtml(guestCountText)}</p>
               <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(198, 163, 106, 0.3);">
-                <strong style="color: #687451;">Note for Sarveshwar &amp; Lakshmi:</strong>
+                <strong style="color: #687451;">Note for Chinnusree &amp; Ashwanth:</strong>
                 <blockquote style="margin: 8px 0 0; padding: 10px 14px; background: #EEE9D8; border-left: 3px solid #B87958; font-style: italic; color: #49372D; border-radius: 4px;">
                   ${escapeHtml(noteText)}
                 </blockquote>
@@ -119,7 +125,7 @@ async function sendRsvpNotification(rsvp) {
         _subject: subject,
         _captcha: 'false',
         _template: 'table',
-        Couple: 'Sarveshwar & Lakshmi',
+        Couple: 'Chinnusree & Ashwanth',
         'Full Name': rsvp.name,
         Response: attendanceText,
         'Guests Count': guestCountText,

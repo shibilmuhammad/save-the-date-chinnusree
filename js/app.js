@@ -150,6 +150,13 @@
     setText("save-date-number", config.saveTheDate.dayNumber);
     setText("save-date-day", config.saveTheDate.weekday);
 
+    // Engagement Portraits
+    if (config.engagement) {
+      setText("engagement-eyebrow", config.engagement.eyebrow);
+      setText("engagement-heading", config.engagement.heading);
+      renderEngagementPhotos();
+    }
+
     // Story
     setText("story-heading", config.story.heading);
     const storyBox = document.getElementById("story-paragraphs");
@@ -162,6 +169,13 @@
       });
       storyBox.textContent = "";
       storyBox.appendChild(frag);
+    }
+
+    // Families
+    if (config.families) {
+      setText("families-eyebrow", config.families.eyebrow);
+      setText("families-heading", config.families.heading);
+      renderFamilies();
     }
 
     // Gallery
@@ -209,6 +223,101 @@
     }
   }
 
+  function renderFamilies() {
+    const grid = document.getElementById("families-grid");
+    if (!grid || !config.families || !Array.isArray(config.families.sides)) return;
+
+    const frag = document.createDocumentFragment();
+    config.families.sides.forEach((side) => {
+      const col = document.createElement("div");
+      col.className = "family-column";
+
+      const nameEl = document.createElement("h3");
+      nameEl.className = "family-partner-name";
+      nameEl.textContent = side.name || "";
+      col.appendChild(nameEl);
+
+      const groupsWrap = document.createElement("div");
+      groupsWrap.className = "family-groups";
+
+      (side.groups || []).forEach((group) => {
+        const rawLines = Array.isArray(group.names)
+          ? group.names
+          : String(group.names || "").split("\n");
+        const lines = rawLines.map((line) => line.trim()).filter(Boolean);
+        if (!lines.length) return;
+
+        const groupEl = document.createElement("div");
+        groupEl.className = "family-group";
+
+        if (group.role) {
+          const roleEl = document.createElement("p");
+          roleEl.className = "family-role";
+          roleEl.textContent = group.role;
+          groupEl.appendChild(roleEl);
+        }
+
+        const namesEl = document.createElement("p");
+        namesEl.className = "family-names";
+        lines.forEach((line, idx) => {
+          if (idx > 0) namesEl.appendChild(document.createElement("br"));
+          namesEl.appendChild(document.createTextNode(line));
+        });
+        groupEl.appendChild(namesEl);
+        groupsWrap.appendChild(groupEl);
+      });
+
+      col.appendChild(groupsWrap);
+      frag.appendChild(col);
+    });
+
+    grid.textContent = "";
+    grid.appendChild(frag);
+
+    const complimentsWrap = document.getElementById("families-compliments");
+    if (complimentsWrap) {
+      const comp = config.families.compliments;
+      if (comp && comp.names) {
+        setText("families-compliments-label", comp.label || "Best compliments from");
+        setText("families-compliments-names", comp.names);
+        complimentsWrap.hidden = false;
+      } else {
+        complimentsWrap.hidden = true;
+      }
+    }
+  }
+
+  function renderEngagementPhotos() {
+    const frame = document.getElementById("engagement-collage");
+    if (!frame || !config.engagement || !Array.isArray(config.engagement.photos)) return;
+
+    const photos = config.engagement.photos.filter((p) => p && p.src);
+    if (!photos.length) return;
+
+    const frag = document.createDocumentFragment();
+    const grid = document.createElement("div");
+    grid.className = "engagement-grid";
+
+    photos.forEach((photo, idx) => {
+      const figure = document.createElement("figure");
+      figure.className = idx === 0 ? "engagement-card engagement-card--featured" : "engagement-card";
+
+      const img = document.createElement("img");
+      img.className = "engagement-img";
+      img.src = encodeURI(photo.src);
+      img.alt = photo.alt || `${config.couple.displayNames} engagement photo ${idx + 1}`;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      figure.appendChild(img);
+      grid.appendChild(figure);
+    });
+
+    frag.appendChild(grid);
+    frame.textContent = "";
+    frame.appendChild(frag);
+  }
+
   // =========================================================================
   // GALLERY SLIDER (with smooth auto-slide + swipe/arrow/dot controls)
   // =========================================================================
@@ -232,8 +341,7 @@
       config.gallery.slides.length < 2 ||
       !isGalleryVisible ||
       isGalleryPaused ||
-      document.hidden ||
-      prefersReducedMotion
+      document.hidden
     ) {
       return;
     }
@@ -414,41 +522,25 @@
     viewport.addEventListener("touchend", finishSwipe, { passive: true });
     viewport.addEventListener("touchcancel", finishSwipe, { passive: true });
 
-    // Pause auto-slide while hovered or focused, resume on leave
+    // Auto-slide whenever the gallery section is visible in the viewport
     const gallerySection = document.getElementById("memory-lane");
     if (gallerySection) {
-      gallerySection.addEventListener("mouseenter", () => {
-        isGalleryPaused = true;
-        clearGalleryAutoPlay();
-      });
-      gallerySection.addEventListener("mouseleave", () => {
-        isGalleryPaused = false;
-        scheduleGalleryAutoPlay();
-      });
-      gallerySection.addEventListener("focusin", () => {
-        isGalleryPaused = true;
-        clearGalleryAutoPlay();
-      });
-      gallerySection.addEventListener("focusout", () => {
-        isGalleryPaused = false;
-        scheduleGalleryAutoPlay();
-      });
-
       if ("IntersectionObserver" in window) {
         const galleryObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               isGalleryVisible = entry.isIntersecting;
               if (isGalleryVisible) {
-                const firstImg = track.querySelector("img");
-                if (firstImg && firstImg.loading === "lazy") firstImg.loading = "eager";
+                track.querySelectorAll("img").forEach((img, idx) => {
+                  if (idx <= 1 && img.loading === "lazy") img.loading = "eager";
+                });
                 scheduleGalleryAutoPlay();
               } else {
                 clearGalleryAutoPlay();
               }
             });
           },
-          { threshold: 0.25 }
+          { threshold: 0.05 }
         );
         galleryObserver.observe(gallerySection);
       } else {
@@ -1276,7 +1368,7 @@
 
     const defaultSubmitText = (config.rsvp && config.rsvp.submitLabel) || "SEND RSVP";
     const endpoint = (config.rsvp && config.rsvp.endpoint) || "/api/rsvp";
-    const fallbackEmail = (config.rsvp && config.rsvp.fallbackEmail) || "laxmeshankar@gmail.com";
+    const fallbackEmail = (config.rsvp && config.rsvp.fallbackEmail) || "";
     const guestsField = document.getElementById("rsvp-guests-field");
     const guestsSelect = document.getElementById("rsvp-guests");
 
@@ -1305,6 +1397,9 @@
     }
 
     async function submitViaFormSubmit(payload) {
+      if (!fallbackEmail) {
+        throw new Error("RSVP email recipient is not configured yet.");
+      }
       const isAttending = payload.attendance === "attending";
       const attendanceText = isAttending ? "Joyfully accepts" : "Regretfully declines";
       const guestCountText = isAttending ? `${payload.guestCount} guest(s)` : "0 (Declined)";
@@ -1423,10 +1518,87 @@
   }
 
   // =========================================================================
+  // LIVE WEDDING COUNTDOWN
+  // =========================================================================
+  function initCountdown() {
+    const wrap = document.getElementById("countdown-wrap");
+    if (!wrap || !config.countdown || !config.countdown.targetIso) return;
+
+    const targetMs = Date.parse(config.countdown.targetIso);
+    if (!Number.isFinite(targetMs)) return;
+
+    setText("countdown-label", config.countdown.label);
+
+    const daysEl = document.getElementById("cd-days");
+    const hoursEl = document.getElementById("cd-hours");
+    const minutesEl = document.getElementById("cd-minutes");
+    const secondsEl = document.getElementById("cd-seconds");
+    const gridEl = document.getElementById("countdown-grid");
+    const completeEl = document.getElementById("countdown-complete");
+    let timerId = null;
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function update() {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        if (daysEl) daysEl.textContent = "00";
+        if (hoursEl) hoursEl.textContent = "00";
+        if (minutesEl) minutesEl.textContent = "00";
+        if (secondsEl) secondsEl.textContent = "00";
+        if (completeEl && config.countdown.completedText) {
+          completeEl.textContent = config.countdown.completedText;
+          completeEl.hidden = false;
+        }
+        if (gridEl) gridEl.classList.add("is-complete");
+        if (timerId) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+        return false;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      if (daysEl) daysEl.textContent = pad2(days);
+      if (hoursEl) hoursEl.textContent = pad2(hours);
+      if (minutesEl) minutesEl.textContent = pad2(minutes);
+      if (secondsEl) secondsEl.textContent = pad2(seconds);
+      return true;
+    }
+
+    function startTicker() {
+      if (timerId) window.clearInterval(timerId);
+      if (update() && !document.hidden) {
+        timerId = window.setInterval(update, 1000);
+      }
+    }
+
+    startTicker();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (timerId) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+      } else {
+        startTicker();
+      }
+    });
+  }
+
+  // =========================================================================
   // BOOTSTRAP
   // =========================================================================
   document.addEventListener("DOMContentLoaded", () => {
     populateContent();
+    initCountdown();
     initGalleryControls();
     initLocationModal();
     initFloatingBotanicals();
