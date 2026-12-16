@@ -65,7 +65,7 @@ window.INVITATION_CONFIG = {
     photos: [
       {
         src: "assets/imgs/engagement-01.webp",
-        alt: "Chinnusree and Ashwanth smiling together beside a floral backdrop",
+        alt: "Chinnusree and Ashwanth ring exchange moments",
       },
       {
         src: "assets/imgs/engagement-02.webp",

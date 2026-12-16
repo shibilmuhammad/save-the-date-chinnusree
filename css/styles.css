@@ -1102,7 +1102,7 @@ body.is-opened .hero-stagger {
 
 .engagement-card--featured {
   grid-column: 1 / -1;
-  aspect-ratio: 2 / 3;
+  aspect-ratio: 731 / 1024;
 }
 
 .engagement-img {
