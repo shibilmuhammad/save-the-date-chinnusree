@@ -187,7 +187,7 @@ window.INVITATION_CONFIG = {
         date: "8 April 2027",
         day: "Thursday",
         time: "6:00 PM – 10:00 PM",
-        venue: "Our Residence — Chaithram",
+        venue: "Groom's Residence — Chaithram",
         addressLines: [
           "Punnol, Thalassery.",
         ],
