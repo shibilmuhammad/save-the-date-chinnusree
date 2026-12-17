@@ -191,8 +191,8 @@ window.INVITATION_CONFIG = {
         addressLines: [
           "Punnol, Thalassery.",
         ],
-        actionLabel: "View Location",
-        mapUrl: "",
+        actionLabel: "Get Directions",
+        mapUrl: "https://maps.app.goo.gl/KiG7FjD1www16MHHA",
       },
     ],
   },
@@ -212,7 +212,7 @@ window.INVITATION_CONFIG = {
     notePlaceholder: "Share your wishes",
     submitLabel: "SEND RSVP",
     endpoint: "/api/rsvp",
-    fallbackEmail: "",
+    fallbackEmail: "tsmechinz@gmail.com",
   },
 
   // Closing Blessing Section

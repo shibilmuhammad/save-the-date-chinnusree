@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>RSVP Guestbook | Chinnusree &amp; Ashwanth</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F7F4E9" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23F7F4E9' stroke='%23C6A36A' stroke-width='1.5'/%3E%3Cpath d='M16 7.5C17.8 11.4 20.6 14.2 24.5 16C20.6 17.8 17.8 20.6 16 24.5C14.2 20.6 11.4 17.8 7.5 16C11.4 14.2 14.2 11.4 16 7.5Z' fill='%23B87958'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #F7F4E9;
+      --cream: #EEE9D8;
+      --surface: rgba(250, 248, 241, 0.96);
+      --surface-soft: #FAF8F1;
+      --sage: #A5AD8B;
+      --olive: #687451;
+      --terracotta: #B87958;
+      --terracotta-deep: #9B5D3E;
+      --brown: #49372D;
+      --muted: rgba(73, 55, 45, 0.68);
+      --gold: #C6A36A;
+      --gold-tint: rgba(198, 163, 106, 0.16);
+      --border: rgba(198, 163, 106, 0.45);
+      --shadow-sm: 0 4px 14px rgba(73, 55, 45, 0.06);
+      --shadow-md: 0 18px 46px -18px rgba(73, 55, 45, 0.22);
+      --font-script: "Allura", cursive;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-display: "Playfair Display", Georgia, serif;
+      --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(circle at top right, rgba(198, 163, 106, 0.16), transparent 44%),
+        radial-gradient(circle at bottom left, rgba(165, 173, 139, 0.18), transparent 48%),
+        linear-gradient(180deg, #F5F1E4 0%, #EEE9D8 100%);
+      font-family: var(--font-sans);
+      color: var(--brown);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =====================================================================
+       1. PASSCODE LOGIN SCREEN
+       ===================================================================== */
+    .auth-screen {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 370px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 24px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .auth-seal {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--terracotta);
+    }
+
+    .auth-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 4px;
+    }
+
+    .auth-title {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: var(--brown);
+      line-height: 1.2;
+    }
+
+    .auth-sub {
+      font-family: var(--font-script);
+      font-size: 1.85rem;
+      color: var(--terracotta);
+      margin: 2px 0 18px;
+      line-height: 1.1;
+    }
+
+    .pin-field {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .auth-input {
+      width: 100%;
+      padding: 12px 42px 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFDF8;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--brown);
+      text-align: center;
+      letter-spacing: 0.14em;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .auth-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198, 163, 106, 0.2);
+    }
+
+    .pin-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-deep));
+      color: #FFF;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .auth-btn:hover { opacity: 0.94; }
+    .auth-btn:active { transform: scale(0.99); }
+    .auth-btn:disabled { opacity: 0.65; cursor: wait; }
+
+    .auth-error {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #9E3424;
+      background: rgba(184, 50, 39, 0.08);
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .auth-back {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .auth-back:hover { color: var(--terracotta); }
+
+    /* =====================================================================
+       2. DASHBOARD LAYOUT
+       ===================================================================== */
+    .dashboard {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--terracotta);
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 500;
+      color: var(--brown);
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--olive);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFDF8;
+      color: var(--brown);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .icon-pill-btn:hover {
+      border-color: var(--gold);
+      background: var(--cream);
+    }
+
+    .icon-pill-btn.export {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #FFF;
+    }
+
+    .icon-pill-btn.export:hover {
+      background: #535E3F;
+    }
+
+    .icon-pill-btn.spinning svg {
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 12px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kpi-card.highlight {
+      border-color: rgba(198, 163, 106, 0.75);
+      background: linear-gradient(160deg, #FFFDF8 15%, #F5ECD9 100%);
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--terracotta);
+      line-height: 1.05;
+    }
+
+    .kpi-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Search & Filter Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px 0 36px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #FFFDF8;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--brown);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    .segmented-filters {
+      display: flex;
+      align-items: center;
+      background: rgba(73, 55, 45, 0.06);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .filter-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .filter-btn.active {
+      background: #FFFDF8;
+      color: var(--brown);
+      box-shadow: 0 1px 4px rgba(73, 55, 45, 0.1);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-attending {
+      background: #E7EFE0;
+      color: #4D6138;
+    }
+
+    .badge-declining {
+      background: #F6E8E2;
+      color: #9B583C;
+    }
+
+    .guest-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--gold-tint);
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    /* Desktop Table View */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--cream);
+      padding: 11px 14px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(198, 163, 106, 0.2);
+      font-size: 0.85rem;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(238, 233, 216, 0.35); }
+
+    .guest-name {
+      font-weight: 600;
+      color: var(--brown);
+      font-size: 0.9rem;
+    }
+
+    .contact-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 3px;
+      font-size: 0.74rem;
+    }
+
+    .contact-link {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .contact-link:hover { color: var(--terracotta); text-decoration: underline; }
+    .contact-link.wa { color: #246D42; font-weight: 600; }
+
+    .wish-cell {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      line-height: 1.4;
+      color: var(--brown);
+      max-width: 320px;
+      word-break: break-word;
+    }
+
+    .time-cell {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Mobile Card List View */
+    .mobile-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rsvp-item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-group { min-width: 0; }
+
+    .card-meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .card-wish {
+      margin-top: 9px;
+      padding: 8px 10px;
+      background: var(--cream);
+      border-left: 2.5px solid var(--terracotta);
+      border-radius: 6px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1rem;
+      line-height: 1.4;
+      color: var(--brown);
+      word-break: break-word;
+    }
+
+    .card-bottom {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(198, 163, 106, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--brown);
+      background: #FFFDF8;
+    }
+
+    .mini-action.wa {
+      border-color: rgba(36, 109, 66, 0.25);
+      background: #EDF8F1;
+      color: #246D42;
+    }
+
+    /* Empty State & Status Footer */
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 18px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--brown);
+      margin-bottom: 4px;
+    }
+
+    .empty-desc {
+      font-size: 0.82rem;
+    }
+
+    .status-footer {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4D6138;
+    }
+
+    .status-dot.local {
+      background: var(--gold);
+    }
+
+    @media (max-width: 720px) {
+      .dashboard { padding: 10px 12px 36px; }
+      .topbar { padding: 10px 12px; border-radius: 14px; }
+      .brand-title { font-size: 1.15rem; }
+      .brand-sub { font-size: 0.62rem; }
+      .btn-label-hide-xs { display: none; }
+      .icon-pill-btn { padding: 0 9px; height: 32px; }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .kpi-card { padding: 11px 12px; }
+      .kpi-value { font-size: 1.75rem; }
+
+      .controls { flex-direction: column; align-items: stretch; gap: 8px; }
+      .search-box { min-width: 100%; }
+      .segmented-filters { width: 100%; }
+      .filter-btn { flex: 1; text-align: center; padding: 7px 6px; font-size: 0.72rem; }
+
+      .table-card { display: none; }
+      .mobile-list { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Compact Passcode Gate -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-seal" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="38" height="38" fill="none">
+          <circle cx="16" cy="16" r="14" stroke="#C6A36A" stroke-width="1" stroke-dasharray="2 2.5" />
+          <path d="M16 8.5C17.4 11.4 19.6 13.6 22.5 15C19.6 16.4 17.4 18.6 16 21.5C14.6 18.6 12.4 16.4 9.5 15C12.4 13.6 14.6 11.4 16 8.5Z" fill="currentColor" opacity="0.88" />
+        </svg>
+      </div>
+      <p class="auth-eyebrow">Private Access</p>
+      <h1 class="auth-title">RSVP Guestbook</h1>
+      <p class="auth-sub">Chinnusree &amp; Ashwanth</p>
+
+      <form id="auth-form">
+        <div class="pin-field">
+          <input
+            type="password"
+            id="auth-pin-input"
+            class="auth-input"
+            placeholder="Enter passcode"
+            required
+            autocomplete="current-password"
+            autofocus
+          />
+          <button type="button" class="pin-toggle" id="pin-toggle" aria-label="Show passcode">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" class="auth-btn" id="auth-submit-btn">Unlock</button>
+        <p class="auth-error" id="auth-error" role="alert">Incorrect passcode. Please try again.</p>
+      </form>
+
+      <a href="/" class="auth-back">&larr; Back to Invitation</a>
+    </div>
+  </section>
+
+  <!-- 2. RSVP Dashboard -->
+  <main class="dashboard" id="dashboard" style="display: none;">
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+            <path d="M16 7.5C17.8 11.4 20.6 14.2 24.5 16C20.6 17.8 17.8 20.6 16 24.5C14.2 20.6 11.4 17.8 7.5 16C11.4 14.2 14.2 11.4 16 7.5Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">RSVP Guestbook</h1>
+          <p class="brand-sub">Chinnusree &amp; Ashwanth &bull; 8 April 2027</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="btn-refresh" class="icon-pill-btn" title="Refresh list" aria-label="Refresh">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+          <span class="btn-label-hide-xs">Refresh</span>
+        </button>
+
+        <button type="button" id="btn-export-csv" class="icon-pill-btn export" title="Download Excel CSV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>CSV</span>
+        </button>
+
+        <button type="button" id="btn-logout" class="icon-pill-btn" title="Lock dashboard" aria-label="Lock dashboard">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary KPIs -->
+    <section class="kpi-grid" aria-label="RSVP Summary">
+      <div class="kpi-card highlight">
+        <div class="kpi-value" id="kpi-guests">0</div>
+        <div class="kpi-label">Confirmed Guests</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-total">0</div>
+        <div class="kpi-label">Total Responses</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-parties">0</div>
+        <div class="kpi-label">Attending</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value" id="kpi-declining">0</div>
+        <div class="kpi-label">Declined</div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls">
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search name, phone, or note..." />
+      </div>
+
+      <div class="segmented-filters" role="tablist">
+        <button type="button" class="filter-btn active" data-filter="all">All (<span id="count-all">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter="attending">Attending (<span id="count-attending">0</span>)</button>
+        <button type="button" class="filter-btn" data-filter="declining">Declined (<span id="count-declining">0</span>)</button>
+      </div>
+    </section>
+
+    <!-- Desktop Table View -->
+    <section class="table-card" id="desktop-table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Guest</th>
+              <th>Status</th>
+              <th>Guests</th>
+              <th>Note &amp; Wishes</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="rsvps-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mobile Card View -->
+    <section class="mobile-list" id="mobile-list"></section>
+
+    <!-- Shared Empty State -->
+    <div class="empty-state" id="empty-state" style="display: none;">
+      <h3 class="empty-title">No Matching Responses</h3>
+      <p class="empty-desc">Responses from guests will appear here automatically.</p>
+    </div>
+
+    <!-- Live Sync Status -->
+    <footer class="status-footer" id="status-footer">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="source-tag">Connecting...</span>
+    </footer>
+  </main>
+
+  <script>
+    const PIN_STORAGE_KEY = 'chinnusree_ashwanth_admin_pin';
+    let allRSVPs = [];
+    let currentFilter = 'all';
+    let adminToken = '';
+
+    const authScreen = document.getElementById('auth-screen');
+    const authForm = document.getElementById('auth-form');
+    const authPinInput = document.getElementById('auth-pin-input');
+    const authSubmitBtn = document.getElementById('auth-submit-btn');
+    const authError = document.getElementById('auth-error');
+    const pinToggle = document.getElementById('pin-toggle');
+
+    const dashboard = document.getElementById('dashboard');
+    const rsvpsTbody = document.getElementById('rsvps-tbody');
+    const mobileList = document.getElementById('mobile-list');
+    const desktopTableCard = document.getElementById('desktop-table-card');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const btnRefresh = document.getElementById('btn-refresh');
+    const btnExport = document.getElementById('btn-export-csv');
+    const btnLogout = document.getElementById('btn-logout');
+
+    pinToggle.addEventListener('click', () => {
+      const isPassword = authPinInput.type === 'password';
+      authPinInput.type = isPassword ? 'text' : 'password';
+      pinToggle.setAttribute('aria-label', isPassword ? 'Hide passcode' : 'Show passcode');
+    });
+
+    const storedPin = sessionStorage.getItem(PIN_STORAGE_KEY);
+    if (storedPin) {
+      adminToken = storedPin;
+      loadDashboard();
+    }
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      authError.style.display = 'none';
+      adminToken = authPinInput.value.trim();
+      if (!adminToken) return;
+      await loadDashboard();
+    });
+
+    async function loadDashboard() {
+      authSubmitBtn.disabled = true;
+      authSubmitBtn.textContent = 'Checking...';
+      btnRefresh.classList.add('spinning');
+
+      try {
+        const res = await fetch('/api/rsvps', {
+          headers: {
+            'x-admin-pin': adminToken,
+            'Accept': 'application/json'
+          },
+          cache: 'no-store'
+        });
+
+        if (res.status === 401) {
+          authError.textContent = 'Incorrect passcode. Please try again.';
+          authError.style.display = 'block';
+          sessionStorage.removeItem(PIN_STORAGE_KEY);
+          return;
+        }
+
+        const data = await res.json();
+        if (!data.success) {
+          authError.textContent = data.error || 'Unable to unlock dashboard.';
+          authError.style.display = 'block';
+          return;
+        }
+
+        sessionStorage.setItem(PIN_STORAGE_KEY, adminToken);
+        authScreen.style.display = 'none';
+        dashboard.style.display = 'block';
+
+        allRSVPs = data.rsvps || [];
+        updateKPIs(data.summary || {});
+        renderResponses();
+
+        const dot = document.getElementById('status-dot');
+        const srcTag = document.getElementById('source-tag');
+        if (data.dataSource === 'supabase') {
+          dot.classList.remove('local');
+          srcTag.textContent = 'Supabase Live Sync';
+        } else {
+          dot.classList.add('local');
+          srcTag.textContent = 'Local Store (Configure SUPABASE_URL & key for cloud persistence)';
+        }
+      } catch (err) {
+        console.error('Dashboard load error:', err);
+        authError.textContent = 'Network error contacting serverless API.';
+        authError.style.display = 'block';
+      } finally {
+        authSubmitBtn.disabled = false;
+        authSubmitBtn.textContent = 'Unlock';
+        btnRefresh.classList.remove('spinning');
+      }
+    }
+
+    function updateKPIs(summary) {
+      document.getElementById('kpi-guests').textContent = summary.totalConfirmedGuests || 0;
+      document.getElementById('kpi-total').textContent = summary.totalResponses || 0;
+      document.getElementById('kpi-parties').textContent = summary.attendingParties || 0;
+      document.getElementById('kpi-declining').textContent = summary.decliningCount || 0;
+
+      document.getElementById('count-all').textContent = summary.totalResponses || 0;
+      document.getElementById('count-attending').textContent = summary.attendingParties || 0;
+      document.getElementById('count-declining').textContent = summary.decliningCount || 0;
+    }
+
+    function formatShortDate(iso) {
+      if (!iso) return '';
+      return new Date(iso).toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: 'numeric',
+        month: 'short',
+        hour: 'numeric',
+        minute: '2-digit'
+      });
+    }
+
+    function renderResponses() {
+      const query = (searchInput.value || '').toLowerCase().trim();
+
+      const filtered = allRSVPs.filter((r) => {
+        const isAttending = r.attendance === 'attending';
+        const matchesFilter =
+          currentFilter === 'all' ||
+          (currentFilter === 'attending' && isAttending) ||
+          (currentFilter === 'declining' && !isAttending);
+
+        const noteText = (r.wishes || r.note || '').toLowerCase();
+        const matchesQuery =
+          !query ||
+          (r.name && r.name.toLowerCase().includes(query)) ||
+          (r.phone && r.phone.toLowerCase().includes(query)) ||
+          noteText.includes(query);
+
+        return matchesFilter && matchesQuery;
+      });
+
+      rsvpsTbody.innerHTML = '';
+      mobileList.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.style.display = 'block';
+        desktopTableCard.style.display = 'none';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      desktopTableCard.style.display = '';
+
+      filtered.forEach((item) => {
+        const isAttending = item.attendance === 'attending';
+        const badgeClass = isAttending ? 'badge-attending' : 'badge-declining';
+        const badgeText = isAttending ? 'Attending' : 'Declined';
+        const guestCount = Number(item.guest_count) || 1;
+        const guestsLabel = isAttending ? `${guestCount} ${guestCount === 1 ? 'Guest' : 'Guests'}` : '—';
+        const noteText = (item.wishes || item.note || '').trim();
+        const dateStr = formatShortDate(item.created_at);
+        const cleanTel = (item.phone || '').replace(/[^0-9+]/g, '');
+        const cleanWa = (item.phone || '').replace(/[^0-9]/g, '');
+
+        // 1. Desktop Row
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div class="guest-name">${escapeHtml(item.name || 'Guest')}</div>
+            ${item.phone ? `
+              <div class="contact-links">
+                <a class="contact-link" href="tel:${escapeHtml(cleanTel)}">${escapeHtml(item.phone)}</a>
+                ${cleanWa ? `<span>&bull;</span><a class="contact-link wa" href="https://wa.me/${escapeHtml(cleanWa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+              </div>
+            ` : ''}
+          </td>
+          <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+          <td>${isAttending ? `<span class="guest-pill">${guestCount}</span>` : '—'}</td>
+          <td><div class="wish-cell">${noteText ? escapeHtml(noteText) : '—'}</div></td>
+          <td><span class="time-cell">${escapeHtml(dateStr)}</span></td>
+        `;
+        rsvpsTbody.appendChild(tr);
+
+        // 2. Mobile Card
+        const card = document.createElement('article');
+        card.className = 'rsvp-item-card';
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="guest-name">${escapeHtml(item.name || 'Guest')}</div>
+            </div>
+            <div class="card-meta-badges">
+              ${isAttending ? `<span class="guest-pill">${escapeHtml(guestsLabel)}</span>` : ''}
+              <span class="badge ${badgeClass}">${badgeText}</span>
+            </div>
+          </div>
+          ${noteText ? `<div class="card-wish">&ldquo;${escapeHtml(noteText)}&rdquo;</div>` : ''}
+          <div class="card-bottom">
+            <span class="time-cell">${escapeHtml(dateStr)}</span>
+            ${item.phone ? `
+              <div class="card-actions">
+                <a class="mini-action" href="tel:${escapeHtml(cleanTel)}">Call</a>
+                ${cleanWa ? `<a class="mini-action wa" href="https://wa.me/${escapeHtml(cleanWa)}" target="_blank" rel="noopener">WhatsApp</a>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+        mobileList.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    searchInput.addEventListener('input', renderResponses);
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderResponses();
+      });
+    });
+
+    btnRefresh.addEventListener('click', () => {
+      if (adminToken) loadDashboard();
+    });
+
+    btnExport.addEventListener('click', () => {
+      window.location.href = `/api/export-rsvps?pin=${encodeURIComponent(adminToken)}`;
+    });
+
+    btnLogout.addEventListener('click', () => {
+      sessionStorage.removeItem(PIN_STORAGE_KEY);
+      adminToken = '';
+      authPinInput.value = '';
+      authError.style.display = 'none';
+      dashboard.style.display = 'none';
+      authScreen.style.display = 'flex';
+      authPinInput.focus();
+    });
+  </script>
+</body>
+</html>

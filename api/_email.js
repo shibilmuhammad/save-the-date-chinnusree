@@ -2,7 +2,7 @@
  * RSVP Email Notification Service (Resend + FormSubmit Fallback)
  */
 
-const NOTIFICATION_EMAIL = process.env.RSVP_NOTIFICATION_EMAIL || '';
+const NOTIFICATION_EMAIL = process.env.RSVP_NOTIFICATION_EMAIL || 'tsmechinz@gmail.com';
 const DEFAULT_RESEND_FROM = 'Chinnusree & Ashwanth <rsvp@mail.invitegram.in>';
 
 function parseRecipients(raw) {
